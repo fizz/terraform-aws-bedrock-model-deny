@@ -1,0 +1,29 @@
+{
+  "PriceList": [
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 1", "regionCode": "us-east-1", "usagetype": "USE1-MP:USE1_InputTokenCount_Global-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "3.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 1", "regionCode": "us-east-1", "usagetype": "USE1-MP:USE1_OutputTokenCount_Global-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "15.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 1", "regionCode": "us-east-1", "usagetype": "USE1-MP:USE1_CacheReadInputTokenCount_Global-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "0.3"}}}}}}},
+
+    {"product": {"attributes": {"provider": "Acme", "model": "Widget 1.5", "regionCode": "us-east-1", "usagetype": "USE1_input_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "2.5"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Widget 1.5", "regionCode": "us-east-1", "usagetype": "USE1_output_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "12.5"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Widget 1.5", "regionCode": "us-east-1", "usagetype": "USE1_cache_read_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "0.25"}}}}}}},
+
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 2", "regionCode": "us-east-1", "usagetype": "USE1_input_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "2.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 2", "regionCode": "us-east-1", "usagetype": "USE1_output_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "10.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 2", "regionCode": "us-east-1", "usagetype": "USE1_cached_input_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "0.1"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 2", "regionCode": "us-east-1", "usagetype": "USE1_InputTokenCount_Batch-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "0.01"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Widget 2", "regionCode": "us-west-2", "usagetype": "USW2_input_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "0.02"}}}}}}},
+
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 3", "regionCode": "us-east-1", "usagetype": "USE1-MP:USE1_InputTokenCount-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "10.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 3", "regionCode": "us-east-1", "usagetype": "USE1-MP:USE1_OutputTokenCount-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "50.0"}}}}}}},
+
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 4", "regionCode": "us-east-1", "usagetype": "USE1_input_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "2.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 4", "regionCode": "us-east-1", "usagetype": "USE1_output_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "10.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 4", "regionCode": "us-east-1", "usagetype": "USE1_input_tokens_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "2.2"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 4", "regionCode": "us-east-1", "usagetype": "USE1_output_tokens_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "11.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Gadget 4", "regionCode": "us-east-1", "usagetype": "USE1_input_tokens_global_ultrafast-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "0.001"}}}}}}},
+
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Thing 2", "regionCode": "us-east-1", "usagetype": "USE1_input_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "1.0"}}}}}}},
+    {"product": {"attributes": {"provider": "Acme", "model": "Acme Thing 2", "regionCode": "us-east-1", "usagetype": "USE1_output_tokens_global_standard-Units"}}, "terms": {"OnDemand": {"t": {"priceDimensions": {"d": {"pricePerUnit": {"USD": "5.0"}}}}}}}
+  ]
+}

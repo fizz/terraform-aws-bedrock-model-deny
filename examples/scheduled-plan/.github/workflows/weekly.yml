@@ -1,0 +1,52 @@
+name: superseded-models
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Monday 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+
+      # Exit code 2 means the deny list changed.
+      - name: plan
+        id: plan
+        run: |
+          terraform init -input=false
+          set +e
+          terraform plan -input=false -detailed-exitcode -no-color -out=tfplan > plan.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          terraform show -json tfplan > plan.json
+
+      - name: open an issue
+        if: steps.plan.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -r '.planned_values.outputs.reasons.value | to_entries[] | "- `\(.key)`: \(.value)"' plan.json > body.md
+          gh issue create --title "Superseded Bedrock models changed $(date -u +%F)" --body-file body.md
+
+      - name: fail on plan error
+        if: steps.plan.outputs.code == '1'
+        run: exit 1
