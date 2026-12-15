@@ -45,8 +45,7 @@ IDs are exact on purpose. `anthropic.claude-opus-4*` would also deny Opus 4.1 th
 
 ## Run it on a schedule
 
-Dates pass and prices change without a code change, so plan on a cadence. `examples/scheduled-plan` runs a weekly plan and opens an issue with `reasons` when the list changes. The runner needs `python` and the AWS CLI.
-
+Dates pass and prices change without a code change, so plan on a cadence. `examples/scheduled-plan` runs a weekly plan and opens an issue with `reasons` when the list changes.
 ## GovCloud
 
 Lifecycle reads work with GovCloud credentials. The Price List API answers only from commercial endpoints: set `pricing_profile` to a commercial profile, save a `get-products` response to `price_list_file`, or set `max_cost_ratio = null`. Set `partition = "aws-us-gov"`.
