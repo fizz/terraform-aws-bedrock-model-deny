@@ -52,4 +52,15 @@ Lifecycle reads work with GovCloud credentials. The Price List API answers only 
 
 ## Requirements
 
-Terraform >= 1.7, `python` 3.9+ and the AWS CLI on the machine that plans. Permissions: `bedrock:ListFoundationModels`, `pricing:GetProducts`.
+Terraform >= 1.7, `python` 3.9+ and the AWS CLI on the machine that plans. Permissions: `bedrock:ListFoundationModels`, and `pricing:GetProducts` when the cost rule reads prices live.
+
+`plan_policy_json` is that policy, built from your inputs: no `ListFoundationModels` with `models_file`, no `GetProducts` with `max_cost_ratio = null`, `price_list_file` or `pricing_profile`. Attach it to the role your CI plans with:
+
+```hcl
+resource "aws_iam_role_policy" "plan_reads" {
+  role   = aws_iam_role.plan.name
+  policy = module.superseded.plan_policy_json
+}
+```
+
+The plan makes these calls, so the policy must be on the role before CI plans the module. Apply it once from an admin session with `-target=aws_iam_role_policy.plan_reads`: the output depends only on inputs, so a targeted plan does not run the classifier.
