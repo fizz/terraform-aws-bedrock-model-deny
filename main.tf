@@ -30,6 +30,32 @@ locals {
   )))
 }
 
+# What the principal that plans needs, from the same inputs that decide which
+# AWS calls classify.py makes. Neither action takes a resource ARN.
+locals {
+  plan_calls_bedrock = var.models_file == null
+  plan_calls_pricing = (
+    var.max_cost_ratio != null &&
+    var.price_list_file == null &&
+    var.pricing_profile == null
+  )
+
+  plan_policy_statements = concat(
+    local.plan_calls_bedrock ? [{
+      Sid      = "ReadFoundationModels"
+      Effect   = "Allow"
+      Action   = ["bedrock:ListFoundationModels"]
+      Resource = "*"
+    }] : [],
+    local.plan_calls_pricing ? [{
+      Sid      = "ReadPriceList"
+      Effect   = "Allow"
+      Action   = ["pricing:GetProducts"]
+      Resource = "*"
+    }] : [],
+  )
+}
+
 module "policy" {
   source = "./modules/policy"
 

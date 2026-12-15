@@ -8,6 +8,14 @@ output "policy_size" {
   value       = module.policy.size
 }
 
+output "plan_policy_json" {
+  description = "IAM policy for the principal that plans this module: the read actions its inputs make it call. Null when it calls nothing with the run's own credentials. With pricing_profile set, pricing:GetProducts belongs to that profile's principal and is left out."
+  value = length(local.plan_policy_statements) == 0 ? null : jsonencode({
+    Version   = "2012-10-17"
+    Statement = local.plan_policy_statements
+  })
+}
+
 output "blocked_models" {
   description = "Models denied now: the rules' list plus extra_blocked_models."
   value       = local.blocked_models

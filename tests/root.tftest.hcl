@@ -47,6 +47,74 @@ run "cost_rule_off_and_extra" {
   }
 }
 
+run "plan_policy_none_with_saved_responses" {
+  command = plan
+
+  assert {
+    condition     = output.plan_policy_json == null
+    error_message = "With models_file and price_list_file the plan calls nothing: got ${jsonencode(output.plan_policy_json)}"
+  }
+}
+
+# The runs below would call AWS, so the classifier's result is replaced.
+run "plan_policy_live_reads" {
+  command = plan
+  variables {
+    models_file     = null
+    price_list_file = null
+  }
+  override_data {
+    target = data.external.classify
+    values = {
+      result = { deny = "[]", deny_ids = "[]", notice = "[]", reasons = "{}" }
+    }
+  }
+
+  assert {
+    condition     = jsonencode([for statement in jsondecode(output.plan_policy_json).Statement : statement.Action[0]]) == jsonencode(["bedrock:ListFoundationModels", "pricing:GetProducts"])
+    error_message = "Got ${output.plan_policy_json}"
+  }
+}
+
+run "plan_policy_cost_rule_off" {
+  command = plan
+  variables {
+    models_file    = null
+    max_cost_ratio = null
+  }
+  override_data {
+    target = data.external.classify
+    values = {
+      result = { deny = "[]", deny_ids = "[]", notice = "[]", reasons = "{}" }
+    }
+  }
+
+  assert {
+    condition     = jsonencode([for statement in jsondecode(output.plan_policy_json).Statement : statement.Action[0]]) == jsonencode(["bedrock:ListFoundationModels"])
+    error_message = "Got ${output.plan_policy_json}"
+  }
+}
+
+run "plan_policy_pricing_profile" {
+  command = plan
+  variables {
+    models_file     = null
+    price_list_file = null
+    pricing_profile = "commercial"
+  }
+  override_data {
+    target = data.external.classify
+    values = {
+      result = { deny = "[]", deny_ids = "[]", notice = "[]", reasons = "{}" }
+    }
+  }
+
+  assert {
+    condition     = jsonencode([for statement in jsondecode(output.plan_policy_json).Statement : statement.Action[0]]) == jsonencode(["bedrock:ListFoundationModels"])
+    error_message = "GetProducts runs under pricing_profile, not the plan role: got ${output.plan_policy_json}"
+  }
+}
+
 run "nothing_blocked_no_document" {
   command = plan
   variables {
